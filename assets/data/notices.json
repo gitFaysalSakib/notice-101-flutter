@@ -1,0 +1,124 @@
+{
+    "notices": [
+        {
+            "id": "n_001",
+            "category": "classes",
+            "title_en": "Class rescheduled",
+            "title_bn": "ক্লা সে র সময় পরি বর্তন",
+            "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+            "body_bn": "আগা মী কা লে র গণি ত ক্লা স বি কা ল ৪টা র বদলে ৫টা য় হবে ।",
+            "published_at": "09:45:00",
+            "is_read": false
+        },
+        {
+            "id": "n_002",
+            "category": "general",
+            "title_en": "Holiday notice",
+            "title_bn": "ছুটির বি জ্ঞপ্তি",
+            "body_en": "Classes will be off on Monday for the national holiday.",
+            "body_bn": "জা তী য় ছুটির কা রণে সো মবা র ক্লা স বন্ধ থা কবে ।",
+            "published_at": "11:59:59",
+            "is_read": true
+        },
+        {
+            "id": "n_003",
+            "category": "exams",
+            "title_en": "Exam reminder",
+            "title_bn": "পরী ক্ষা র অনুস্মা রক",
+            "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+            "body_bn": "মডে ল টে স্ট ২ আগা মী কা ল সকা ল ১০টা য় শুরু হবে । ১০ মি নি ট আগে প্রস্তুত থা কুন।",
+            "published_at": "16:00:01",
+            "is_read": false
+        },
+        {
+            "id": "n_004",
+            "category": "general",
+            "title_en": "App update available",
+            "title_bn": "অ্যা পে র নতুন সং স্করণ এসে ছে",
+            "body_en": "Update the app to get the latest fixes and features.",
+            "body_bn": "সর্বশে ষ ফি ক্স ও ফি চা র পে তে অ্যা প আপডে ট করু ন।",
+            "published_at": "17:30:00",
+            "is_read": true
+        },
+        {
+            "id": "n_005",
+            "category": "classes",
+            "title_en": "Live class recording available",
+            "title_bn": "লা ইভ ক্লা সে র রে কর্ডিং পা ওয়া যাচ্ছে",
+            "body_en": "Yesterday's English class recording is now available.",
+            "body_bn": "গতকা লে র ইং রে জি ক্লা সে র রে কর্ডিং এখন পা ওয়া যা চ্ছে ।",
+            "published_at": "19:00:00",
+            "is_read": true
+        },
+        {
+            "id": "n_006",
+            "category": "exams",
+            "title_en": "Final exam schedule published",
+            "title_bn": "চূড়ান্ত পরীক্ষার সময়সূচি প্রকাশিত",
+            "body_en": "The final examination schedule is now available. Please check the exam dates and prepare accordingly.",
+            "body_bn": "চূড়ান্ত পরীক্ষার সময়সূচি প্রকাশ করা হয়েছে। পরীক্ষার তারিখ দেখে প্রস্তুতি নাও।",
+            "published_at": "08:30:00",
+            "is_read": false
+        },
+        {
+            "id": "n_007",
+            "category": "classes",
+            "title_en": "Science class cancelled",
+            "title_bn": "বিজ্ঞান ক্লাস বাতিল",
+            "body_en": "Today's Science class has been cancelled due to an unavoidable reason. The next class will follow the regular schedule.",
+            "body_bn": "অনিবার্য কারণে আজকের বিজ্ঞান ক্লাস বাতিল করা হয়েছে। পরবর্তী ক্লাস নিয়মিত সময়সূচি অনুযায়ী হবে।",
+            "published_at": "09:15:00",
+            "is_read": false
+        },
+        {
+            "id": "n_008",
+            "category": "general",
+            "title_en": "School ID card collection",
+            "title_bn": "স্কুল আইডি কার্ড সংগ্রহ",
+            "body_en": "Students can collect their new school ID cards from the administration office during school hours.",
+            "body_bn": "শিক্ষার্থীরা স্কুল চলাকালীন প্রশাসনিক অফিস থেকে তাদের নতুন আইডি কার্ড সংগ্রহ করতে পারবে।",
+            "published_at": "10:20:00",
+            "is_read": true
+        },
+        {
+            "id": "n_009",
+            "category": "exams",
+            "title_en": "Assignment submission deadline",
+            "title_bn": "অ্যাসাইনমেন্ট জমা দেওয়ার শেষ তারিখ",
+            "body_en": "All students must submit their Mathematics assignments by Thursday. Late submissions may not be accepted.",
+            "body_bn": "সকল শিক্ষার্থীকে বৃহস্পতিবারের মধ্যে গণিতের অ্যাসাইনমেন্ট জমা দিতে হবে। দেরিতে জমা দেওয়া অ্যাসাইনমেন্ট গ্রহণ নাও করা হতে পারে।",
+            "published_at": "12:00:00",
+            "is_read": false
+        },
+        {
+            "id": "n_010",
+            "category": "classes",
+            "title_en": "New English class added",
+            "title_bn": "নতুন ইংরেজি ক্লাস যুক্ত হয়েছে",
+            "body_en": "An additional English class has been scheduled for Saturday at 3 PM. Please attend on time.",
+            "body_bn": "শনিবার বিকাল ৩টায় অতিরিক্ত ইংরেজি ক্লাসের সময় নির্ধারণ করা হয়েছে। সময়মতো উপস্থিত থাকো।",
+            "published_at": "13:45:00",
+            "is_read": true
+        },
+        {
+            "id": "n_011",
+            "category": "general",
+            "title_en": "Annual sports day announcement",
+            "title_bn": "বার্ষিক ক্রীড়া দিবসের ঘোষণা",
+            "body_en": "Our annual sports day will be held next Friday. Interested students can register with their class teachers.",
+            "body_bn": "আগামী শুক্রবার আমাদের বার্ষিক ক্রীড়া দিবস অনুষ্ঠিত হবে। আগ্রহী শিক্ষার্থীরা শ্রেণিশিক্ষকের কাছে নিবন্ধন করতে পারবে।",
+            "published_at": "15:10:00",
+            "is_read": false
+        },
+        {
+            "id": "n_012",
+            "category": "exams",
+            "title_en": "Exam hall instructions",
+            "title_bn": "পরীক্ষার হলের নির্দেশনা",
+            "body_en": "Students must bring their school ID cards and arrive at the examination hall at least 15 minutes before the exam starts.",
+            "body_bn": "শিক্ষার্থীদের স্কুল আইডি কার্ড সঙ্গে আনতে হবে এবং পরীক্ষা শুরুর অন্তত ১৫ মিনিট আগে পরীক্ষার হলে উপস্থিত হতে হবে।",
+            "published_at": "16:30:00",
+            "is_read": true
+        }
+    ]
+}
