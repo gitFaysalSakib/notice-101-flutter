@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:notice_board/app.dart';
 import 'package:notice_board/core/providers/core_providers.dart';
@@ -39,6 +40,10 @@ class _StubNoticeRepository implements NoticeRepository {
 }
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets(
     'Shows skeleton for ~500ms, loads Dio mock API, and supports mark-read & mark-all-read',
     (WidgetTester tester) async {
@@ -230,6 +235,82 @@ void main() {
       expect(find.byType(NoticesErrorState), findsNothing);
       expect(find.text('Class rescheduled'), findsOneWidget);
       expect(find.text('Holiday notice'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Persists read flag in local storage across app restarts',
+    (WidgetTester tester) async {
+      // First app session: load notices and mark "Class rescheduled" (n_001) as read.
+      final firstContainer = ProviderContainer(
+        overrides: [
+          connectivityCheckProvider.overrideWithValue(() async => true),
+        ],
+      );
+      addTearDown(firstContainer.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: firstContainer,
+          child: const NoticeBoardApp(),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 550));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Class rescheduled'));
+      await tester.pump(const Duration(milliseconds: 550));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      expect(
+        firstContainer
+            .read(noticesProvider)
+            .requireValue
+            .notices
+            .firstWhere((n) => n.id == 'n_001')
+            .isRead,
+        isTrue,
+      );
+
+      // Simulate full app restart with a brand-new ProviderContainer & adapter.
+      final restartedContainer = ProviderContainer(
+        overrides: [
+          connectivityCheckProvider.overrideWithValue(() async => true),
+        ],
+      );
+      addTearDown(restartedContainer.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          key: const ValueKey('restarted-app'),
+          container: restartedContainer,
+          child: const NoticeBoardApp(),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 550));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      // Notice n_001 remains marked as read after restart and is excluded from Unread.
+      expect(
+        restartedContainer
+            .read(noticesProvider)
+            .requireValue
+            .notices
+            .firstWhere((n) => n.id == 'n_001')
+            .isRead,
+        isTrue,
+      );
+
+      await tester.tap(find.widgetWithText(Tab, NoticeTab.unread.label));
+      await tester.pump(const Duration(milliseconds: 550));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Class rescheduled'), findsNothing);
+      expect(find.text('Exam reminder'), findsOneWidget);
     },
   );
 }

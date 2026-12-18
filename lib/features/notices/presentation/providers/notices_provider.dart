@@ -9,12 +9,12 @@ import '../../data/repositories/notice_repository.dart';
 
 /// Provides [NoticeRepository] backed by [Dio] and [MockNoticeDioAdapter].
 final noticeRepositoryProvider = Provider<NoticeRepository>((ref) {
-  final dio = Dio(BaseOptions(baseUrl: 'https://mock.noticeboard.local'));
-  dio.httpClientAdapter = MockNoticeDioAdapter(
-    ref.watch(assetBundleProvider),
-    ref.watch(currentTimeProvider),
-    ref.watch(connectivityCheckProvider),
-  );
+  final dio = Dio()
+    ..httpClientAdapter = MockNoticeDioAdapter(
+      ref.watch(assetBundleProvider),
+      ref.watch(currentTimeProvider),
+      ref.watch(connectivityCheckProvider),
+    );
 
   return NoticeRepository(MockNoticeApiDataSource(dio));
 }, name: 'noticeRepositoryProvider');
